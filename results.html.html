@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>System Security Scan</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#000;
+      color:#00ff88;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .box{
+      width:360px;
+      background:#111;
+      border:1px solid #00ff88;
+      border-radius:15px;
+      padding:20px;
+      text-align:center;
+      box-shadow:0 0 30px #00ff88;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+    }
+
+    .btn{
+      background:#00ff88;
+      color:black;
+    }
+
+    .screen{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:black;
+      color:#00ff88;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+      z-index:10;
+      font-family:monospace;
+    }
+
+    .warning{
+      color:red;
+      font-size:30px;
+      animation:blink 0.2s infinite;
+    }
+
+    @keyframes blink{
+      50%{opacity:0;}
+    }
+
+    .progress{
+      width:80%;
+      height:20px;
+      border:1px solid #00ff88;
+      margin-top:15px;
+    }
+
+    .bar{
+      height:100%;
+      width:0%;
+      background:#00ff88;
+    }
+
+    .freeze{
+      animation:shake 0.1s infinite;
+    }
+
+    @keyframes shake{
+      0%{transform:translate(0,0)}
+      25%{transform:translate(2px,-2px)}
+      50%{transform:translate(-2px,2px)}
+      75%{transform:translate(2px,2px)}
+      100%{transform:translate(0,0)}
+    }
+
+    .count{
+      font-size:80px;
+      color:red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="box">
+  <h2>System Verification</h2>
+  <p>Press start to begin scan</p>
+  <button class="btn" onclick="startScan()">START</button>
+</div>
+
+<div class="screen" id="scan">
+  <h2>Scanning System...</h2>
+  <p id="text">Initializing...</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="screen" id="countdown">
+  <h1 class="warning">WARNING</h1>
+  <div class="count" id="count">5</div>
+</div>
+
+<div class="screen" id="hack">
+  <h1 class="warning">⚠ SYSTEM BREACH DETECTED ⚠</h1>
+  <p>Unauthorized access detected</p>
+  <p>Device is being locked...</p>
+</div>
+
+<div class="screen" id="freeze">
+  <h1 class="warning">SYSTEM FROZEN</h1>
+  <p>Do not turn off your device</p>
+</div>
+
+<div class="screen" id="final">
+  <h1>😂 PRANK COMPLETE</h1>
+  <p>Your system is safe</p>
+</div>
+
+<script>
+
+let audio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+
+function startScan(){
+  document.getElementById("box").style.display="none";
+  document.getElementById("scan").style.display="flex";
+
+  let text=document.getElementById("text");
+  let bar=document.getElementById("bar");
+
+  let steps=[
+    "Checking files...",
+    "Analyzing system...",
+    "Scanning ports...",
+    "Checking security..."
+  ];
+
+  let i=0;
+  let p=0;
+
+  let interval=setInterval(()=>{
+
+    if(i<steps.length){
+      text.innerText=steps[i];
+      i++;
+    }
+
+    if(p<=100){
+      bar.style.width=p+"%";
+      p+=6;
+    }
+
+    if(p>=70){
+      clearInterval(interval);
+      startCountdown();
+    }
+
+  },300);
+}
+
+function startCountdown(){
+  document.getElementById("scan").style.display="none";
+  document.getElementById("countdown").style.display="flex";
+
+  let c=5;
+  let count=document.getElementById("count");
+
+  let interval=setInterval(()=>{
+    c--;
+    count.innerText=c;
+
+    if(c<=0){
+      clearInterval(interval);
+      triggerHack();
+    }
+  },800);
+}
+
+function triggerHack(){
+
+  document.getElementById("countdown").style.display="none";
+  document.getElementById("hack").style.display="flex";
+
+  audio.play();
+
+  setTimeout(()=>{
+    document.getElementById("hack").style.display="none";
+    document.getElementById("freeze").style.display="flex";
+    document.body.classList.add("freeze");
+
+    navigator.vibrate?.([300,200,300]);
+
+  },2500);
+
+  setTimeout(()=>{
+    document.getElementById("freeze").style.display="none";
+    document.body.classList.remove("freeze");
+    document.getElementById("final").style.display="flex";
+  },5000);
+
+  setTimeout(()=>{
+    location.reload();
+  },8000);
+}
+
+</script>
+
+</body>
+</html>
